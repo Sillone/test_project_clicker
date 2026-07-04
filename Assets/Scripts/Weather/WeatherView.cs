@@ -5,37 +5,41 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.Serialization;
+using UnityEngine.UIElements;
 using Zenject;
 
 namespace DefaultNamespace.Weather{
-    public class WeatherView : MonoBehaviour, IWeatherView{
-        public TextMeshPro wether;
-        public TextMeshPro ddd;
-        [FormerlySerializedAs("Sprite")] public SpriteRenderer SpriteIMG;
+    public class WeatherView : IWeatherView{
+        public VisualElement Root { get; }
         WeatherPresenter _weatherPresenter;
         CancellationTokenSource _cts;
 
-        public void Awake(){
-            _weatherPresenter.Initialize(this);
-        }
+        Label _temperature;
+        Label _units;
+        Image _image;
 
-        [Inject]
-        public void Construct(WeatherPresenter presenter)
-        {
-            _weatherPresenter = presenter;
+        WeatherView( [Inject(Id = "WeatherView")] VisualTreeAsset weatherView){
+            Root = weatherView.Instantiate();
+            _cts = new CancellationTokenSource();
+
+            _temperature = Root.Q<Label>("Temperature");
+            _units = Root.Q<Label>("Units");
+            _image = Root.Q<Image>("Image");
         }
+       
 
         public void ShowLoading(bool value){
             throw new System.NotImplementedException();
         }
 
-        public void SetWeather(WeatherPeriod period){
-            wether.text = period.temperature.ToString();
-            ddd.text = period.temperatureUnit.ToString();
-            LoadSprite(period.icon,_cts.Token).Forget();
+        public async void SetWeather(WeatherPeriod period){
+            _temperature.text = period.temperature.ToString();
+            _units.text = period.temperatureUnit;
+            _image.image = await LoadTexture(period.icon, _cts.Token);
+
         }
         
-        public async UniTask<Sprite> LoadSprite(string url, CancellationToken token)
+        public async UniTask<Texture> LoadTexture(string url, CancellationToken token)
         {
             using var request = UnityWebRequestTexture.GetTexture(url);
 
@@ -46,22 +50,11 @@ namespace DefaultNamespace.Weather{
 
             var texture = DownloadHandlerTexture.GetContent(request);
 
-            var s =  Sprite.Create(
-                texture,
-                new Rect(0, 0, texture.width, texture.height),
-                new Vector2(0.5f, 0.5f));
-
-            SpriteIMG.sprite = s;
-            return s;
+            return texture;
         }
 
         public void ShowError(string message){
             throw new System.NotImplementedException();
-        }
-
-        void OnEnable(){
-            _cts = new CancellationTokenSource();
-            _weatherPresenter.Refresh(_cts.Token).Forget();
         }
 
         void OnDisable(){

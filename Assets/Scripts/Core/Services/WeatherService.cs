@@ -7,25 +7,15 @@ using UnityEngine;
 
 namespace DefaultNamespace.Core.Services{
     public class WeatherService : IWhetherService{
+        const string url = "https://api.weather.gov/gridpoints/TOP/32,81/forecast";
         private readonly IRequestQueue _queue;
-        private readonly IHttpService _http;
 
-        public WeatherService(IRequestQueue queue, IHttpService http){
+        public WeatherService(IRequestQueue queue){
             _queue = queue;
-            _http = http;
         }
 
         public async UniTask<WeatherResponse> GetWeather(CancellationToken token){
-            var request = new HttpRequest<WeatherResponse>(
-                _http,
-                "https://api.weather.gov/gridpoints/TOP/32,81/forecast",
-                Parse);
-
-            return await _queue.Enqueue(request, token);
-        }
-
-        private WeatherResponse Parse(string json){
-            return JsonUtility.FromJson<WeatherResponse>(json);
+            return await _queue.Enqueue<WeatherResponse>(url, token);
         }
     }
 }

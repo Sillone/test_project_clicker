@@ -1,9 +1,10 @@
 using System;
+using Core.Network;
 using UnityEngine;
 
 namespace DefaultNamespace.Weather{
     [Serializable]
-    public class WeatherResponse{
+    public class WeatherResponse : AResponse{
         public WeatherProperties properties;
     }
 

@@ -1,14 +1,20 @@
+using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using UnityEngine;
+using Zenject;
 
 namespace Core.Network.Queue{
-    public class RequestQueue : IRequestQueue{
+    public class RequestQueue : IRequestQueue {
         private readonly System.Collections.Generic.Queue<IQueuedRequest> _queue = new();
         bool _isProcessing;
+        object _locker; // Locker for race condition;
+        [Inject] 
+        IHttpService _httpService;
 
-        public UniTask<T> Enqueue<T>(IRequest<T> request, CancellationToken token){
-            var source = new UniTaskCompletionSource<T>();
-            var queuedRequest = new QueuedRequest<T>(request, source, token);
+        public async UniTask<T> Enqueue<T> (string url, CancellationToken token) where T : AResponse {
+            var source = new UniTaskCompletionSource<AResponse>();
+            var queuedRequest = new QueuedRequest(url, source, token,r => JsonUtility.FromJson<T>(r));
 
             _queue.Enqueue(queuedRequest);
 
@@ -16,8 +22,8 @@ namespace Core.Network.Queue{
                 _isProcessing = true;
                 ProcessQueue().Forget();
             }
-
-            return source.Task;
+            var result = await source.Task;
+            return result as T;
         }
 
         async UniTask ProcessQueue(){
@@ -33,8 +39,29 @@ namespace Core.Network.Queue{
                 }
 
                 var request = _queue.Dequeue();
-                await request.Execute();
+                await Execute(request);
             }
         }
+        
+        
+        private async UniTask Execute(IQueuedRequest request){
+            if (request.Token.IsCancellationRequested) {
+                request.Source.TrySetCanceled(request.Token);
+                return;
+            }
+
+            try {
+                var json = await _httpService.Get(request.URL, request.Token);
+                request.Source.TrySetResult(request.Parse(json));
+            }
+            catch (OperationCanceledException) {
+                request.Source.TrySetCanceled(request.Token);
+            }
+            catch (Exception e) {
+                request.Source.TrySetException(e);
+            }
+        }
+        
+        
     }
 }
