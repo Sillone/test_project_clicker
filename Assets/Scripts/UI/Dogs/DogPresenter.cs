@@ -8,7 +8,7 @@ using UI.Overlay;
 using UnityEngine.UIElements;
 
 namespace UI.Dogs{
-    public class DogPresenter: ITabPresenter{
+    public class DogPresenter : ITabPresenter{
         IDogsView _view;
         CancellationTokenSource _cts;
 
@@ -16,7 +16,8 @@ namespace UI.Dogs{
         readonly IPopUpService _popUpService;
         readonly ILoaderProvider _loaderProvider;
 
-        public DogPresenter(IDogsService dogsService, DogsView dogView, IPopUpService popUpService, ILoaderProvider loaderProvider){
+        public DogPresenter(IDogsService dogsService, DogsView dogView, IPopUpService popUpService,
+            ILoaderProvider loaderProvider){
             _dogsService = dogsService;
             _popUpService = popUpService;
             _loaderProvider = loaderProvider;
@@ -31,7 +32,7 @@ namespace UI.Dogs{
             loader.Detach();
             _view.AddDogToList(breeds);
         }
-        
+
         void OnDogSelected(string id){
             ShowDogInfo(id).Forget();
         }
@@ -47,14 +48,16 @@ namespace UI.Dogs{
             loaderView.AttachTo(_view.GetLoaderHolderById(id));
             var descriptionByID = await GetBreedDescriptionByID(id);
             var atrb = descriptionByID.data.attributes;
-            
+
             loaderView.Detach();
-            _popUpService.ShowPopUp(new PopUpContent(atrb.name,atrb.description));
+            _popUpService.ShowPopUp(new PopUpContent(atrb.name, atrb.description));
             _view.OnFreeSpaceLoaderClicked += OnFreeSpaceLoaderClicked;
+            _view.SetPickingModTabLoaderHolder(true);
         }
 
         void OnFreeSpaceLoaderClicked(){
             _popUpService.HidePopUp();
+            _view.SetPickingModTabLoaderHolder(false);
             _view.OnFreeSpaceLoaderClicked -= OnFreeSpaceLoaderClicked;
         }
 
@@ -65,18 +68,24 @@ namespace UI.Dogs{
         }
 
         public void Show(){
+            if (_view.Root.style.display == DisplayStyle.Flex) {
+                return;
+            }
+
             _view.Show();
             _cts = new CancellationTokenSource();
             GetBreeds().Forget();
         }
 
         public void Hide(){
-            if (_cts != null) {
-                _cts.Cancel();
-                _cts.Dispose();
-                _cts = null;
+            if (_view.Root.style.display == DisplayStyle.None) {
+                return;
             }
 
+            _cts.Cancel();
+            _cts.Dispose();
+
+            _popUpService.HidePopUp();
             _view.Hide();
         }
     }

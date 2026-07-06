@@ -266,7 +266,6 @@ GameObject:
   m_Component:
   - component: {fileID: 594511853}
   - component: {fileID: 594511852}
-  - component: {fileID: 594511851}
   - component: {fileID: 594511850}
   m_Layer: 0
   m_Name: VFXCamera
@@ -319,14 +318,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!81 &594511851
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 594511849}
-  m_Enabled: 1
 --- !u!20 &594511852
 Camera:
   m_ObjectHideFlags: 0

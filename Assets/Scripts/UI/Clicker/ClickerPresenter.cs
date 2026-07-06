@@ -19,10 +19,10 @@ namespace UI.Clicker{
         }
 
         void OnEnergyChanged(int newValue){
-            _clickerView.UpdateCurrency(newValue);
+            _clickerView.UpdateEnergy(newValue);
         }
         void OnCurrencyChanged(int newValue){
-            _clickerView.UpdateEnergy(newValue);
+            _clickerView.UpdateCurrency(newValue);
         }
 
         void OnClickButton(){

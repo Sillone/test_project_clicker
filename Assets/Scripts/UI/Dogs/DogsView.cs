@@ -23,6 +23,7 @@ namespace UI.Dogs{
             _listView = Root.Q<ScrollView>("DogsList");
             _loaderHolder = Root.Q<VisualElement>("DogLoaderHolder");
             _breedDictionary = new Dictionary<string, VisualElement>();
+            Root.style.display = DisplayStyle.None;
         }
 
         public void AddDogToList(BreedResponse breeds){
@@ -58,6 +59,8 @@ namespace UI.Dogs{
         }
 
         public void Hide(){
+            _breedDictionary.Clear();
+            _listView.Clear();
             Root.style.display =  DisplayStyle.None;
         }
     }

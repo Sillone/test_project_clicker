@@ -8,10 +8,12 @@ using Zenject;
 namespace Core.Services{
     public class WeatherService : IWhetherService{
         readonly IRequestQueue _queue;
+        readonly IHttpService _httpService;
         NetworkConfig _networkConfig;
 
-        public WeatherService(IRequestQueue queue, [Inject(Id = ("NetworkConfig"))] NetworkConfig networkConfig){
+        public WeatherService(IRequestQueue queue, [Inject(Id = ("NetworkConfig"))] NetworkConfig networkConfig, IHttpService httpService){
             _networkConfig = networkConfig;
+            _httpService = httpService;
             _queue = queue;
         }
 
@@ -20,7 +22,7 @@ namespace Core.Services{
         }
 
         public async UniTask<TextureResponse> LoadTexture(string url, CancellationToken token){
-            return await _queue.Enqueue<TextureResponse>(url, token);
+            return await _httpService.GetTexture(url, token);
         }
     }
 }

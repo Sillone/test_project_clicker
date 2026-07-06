@@ -4,6 +4,7 @@ using System.Threading;
 using Core.Shared;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.Networking;
 using Zenject;
 
 namespace Core.Network.Queue{
@@ -35,7 +36,6 @@ namespace Core.Network.Queue{
 
             _isProcessing = false;
         }
-
 
         async UniTask Execute(IRequest request){
             if (request.Token.IsCancellationRequested) {

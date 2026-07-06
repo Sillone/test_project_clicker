@@ -27,7 +27,7 @@ namespace UI.Clicker{
         }
 
         public void UpdateEnergy(int newValue){
-            _energy.text = newValue.ToString();
+            _energy.text = $"Energy {newValue}";
         }
 
         public void Show(){
