@@ -10,15 +10,18 @@ namespace UI.Dogs{
     public class DogsView : IDogsView{
         public VisualElement Root { get; }
         public UnityAction<string> OnDogSelected { get; set; }
+        public UnityAction OnFreeSpaceLoaderClicked { get; set; }
        
         Dictionary<string, VisualElement> _breedDictionary;
         VisualTreeAsset _dogRow;
         VisualElement _listView;
+        VisualElement _loaderHolder;
 
-        DogsView([Inject(Id = "DogsView")] VisualTreeAsset dogView, [Inject(Id = "DogsLine")] VisualTreeAsset dogRow){
+        DogsView([Inject(Id = "DogsUI")] VisualTreeAsset dogView, [Inject(Id = "DogsRowUI")] VisualTreeAsset dogRow){
             Root = dogView.InstantiateFullSize();
             _dogRow = dogRow;
             _listView = Root.Q<ScrollView>("DogsList");
+            _loaderHolder = Root.Q<VisualElement>("DogLoaderHolder");
             _breedDictionary = new Dictionary<string, VisualElement>();
         }
 
@@ -31,6 +34,7 @@ namespace UI.Dogs{
                 newDogRow.Q<Label>("BreedName").text = breed.attributes.name;
                 newDogRow.Q<Label>("Count").text = count.ToString();
                 newDogRow.RegisterCallback<ClickEvent>((c) => OnDogSelected?.Invoke(breed.id));
+                _loaderHolder.RegisterCallback<ClickEvent>((c) => OnFreeSpaceLoaderClicked?.Invoke());
                 _listView.contentContainer.Add(newDogRow);
                 _breedDictionary.Add(breed.id, newDogRow);
             }
@@ -38,6 +42,15 @@ namespace UI.Dogs{
 
         public VisualElement GetLoaderHolderById(string id){
             return _breedDictionary[id].Q<VisualElement>("BreedRowLoaderHolder");
+        }
+
+        public void SetPickingModTabLoaderHolder(bool isSelectable){
+            if (isSelectable) {
+                _loaderHolder.pickingMode = PickingMode.Position;
+                return;
+            }
+
+            _loaderHolder.pickingMode = PickingMode.Ignore;
         }
 
         public void Show(){

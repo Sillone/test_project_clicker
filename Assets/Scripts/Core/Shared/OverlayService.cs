@@ -1,6 +1,6 @@
 using UI.Overlay;
 
-namespace Core.Services{
+namespace Core.Shared{
     public class OverlayService : IPopUpService{
         OverlayPresenter _overlayPresenter;
 
@@ -11,9 +11,9 @@ namespace Core.Services{
         public void ShowPopUp(PopUpContent content){
             _overlayPresenter.ShowPopUp(content);
         }
-    }
 
-    public interface IPopUpService{
-        public void ShowPopUp(PopUpContent content);
+        public void HidePopUp(){
+            _overlayPresenter.HidePopUp();
+        }
     }
 }

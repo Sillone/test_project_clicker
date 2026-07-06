@@ -1,13 +1,19 @@
-namespace UI.Overlay{
-    public class OverlayPresenter{
-        OverlayView _view;
+using Core.Shared;
 
-        public OverlayPresenter(OverlayView view){
+namespace UI.Overlay{
+    public class OverlayPresenter : IOverlayPresenter{
+        IOverlayView _view;
+
+        public OverlayPresenter(IOverlayView view){
             _view = view;
         }
 
         public void ShowPopUp(PopUpContent content){
-            _view.ShowPopUp(content.Title,content.Message);
+            _view.Show(content.Title,content.Message);
+        }
+
+        public void HidePopUp(){
+            _view.Hide();
         }
     }
 }

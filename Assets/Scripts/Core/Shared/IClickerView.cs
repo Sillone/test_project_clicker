@@ -1,9 +1,6 @@
-using Core.Shared;
-using UnityEditor.Search;
 using UnityEngine.Events;
-using UnityEngine.UIElements;
 
-namespace UI.Clicker{
+namespace Core.Shared{
     public interface IClickerView: ITabView{
         public UnityAction OnClick { get; set; }
 

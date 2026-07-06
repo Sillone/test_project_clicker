@@ -22,7 +22,7 @@ namespace Installers{
             Container.BindInterfacesAndSelfTo<HttpService>().AsSingle();
             Container.BindInterfacesAndSelfTo<OverlayService>().AsSingle();
             Container.BindInterfacesAndSelfTo<WeatherService>().AsSingle();
-            Container.BindInterfacesAndSelfTo<WeatherService>().AsSingle();
+            Container.BindInterfacesAndSelfTo<DogsService>().AsSingle();
             Container.BindInterfacesAndSelfTo<ClickerEconomyService>().AsSingle();
 
             Container.BindInterfacesAndSelfTo<CurrencyModel>().AsSingle();

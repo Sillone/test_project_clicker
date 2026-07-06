@@ -1,9 +1,10 @@
+using Core.Shared;
 using UnityEngine.UIElements;
 using Utils;
 using Zenject;
 
 namespace UI.Overlay{
-    public class OverlayView{
+    public class OverlayView : IOverlayView{
         public VisualElement Root { get; }
 
         VisualElement _popUp;
@@ -11,7 +12,7 @@ namespace UI.Overlay{
         Label _popUpMessage;
         Button _popUpButton;
 
-        public OverlayView([Inject(Id = "Overlay")] VisualTreeAsset view){
+        public OverlayView([Inject(Id = "OverlayUI")] VisualTreeAsset view){
             Root = view.InstatiateWithAbsolute();
 
             _popUp = Root.Q<VisualElement>("PopUp");
@@ -23,14 +24,18 @@ namespace UI.Overlay{
             _popUpButton.clicked += PopUpButtonOnClicked;
         }
 
-        public void ShowPopUp(string title, string message){
+        public void Show(string title, string message){
             _popUpTitle.text = title;
             _popUpMessage.text = message;
             _popUp.style.display = DisplayStyle.Flex;
         }
 
-        void PopUpButtonOnClicked(){
+        public void Hide(){
             _popUp.style.display = DisplayStyle.None;
+        }
+
+        void PopUpButtonOnClicked(){
+            Hide();
         }
     }
 }

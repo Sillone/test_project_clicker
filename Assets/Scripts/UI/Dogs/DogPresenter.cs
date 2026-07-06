@@ -50,6 +50,12 @@ namespace UI.Dogs{
             
             loaderView.Detach();
             _popUpService.ShowPopUp(new PopUpContent(atrb.name,atrb.description));
+            _view.OnFreeSpaceLoaderClicked += OnFreeSpaceLoaderClicked;
+        }
+
+        void OnFreeSpaceLoaderClicked(){
+            _popUpService.HidePopUp();
+            _view.OnFreeSpaceLoaderClicked -= OnFreeSpaceLoaderClicked;
         }
 
         async UniTask<BreedDescriptionResponse> GetBreedDescriptionByID(string id){

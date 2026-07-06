@@ -14,7 +14,7 @@ namespace UI.Weather{
         Label _units;
         Image _image;
 
-        WeatherView([Inject(Id = "WeatherView")] VisualTreeAsset weatherView){
+        WeatherView([Inject(Id = "WeatherUI")] VisualTreeAsset weatherView){
             Root = weatherView.InstantiateFullSize();
 
             _temperature = Root.Q<Label>("Temperature");
