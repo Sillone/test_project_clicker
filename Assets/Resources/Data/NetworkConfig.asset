@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a40aff98ad84ec9b3ba041af6f0f659, type: 3}
+  m_Name: NetworkConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Core.Data.NetworkConfig
+  _breedUrl: https://dogapi.dog/api/v2/breeds?page%5Bnumber%5D=1&page%5Bsize%5D=10&fields%5Bbreed%5D=name
+  _breedDescriptionUrl: https://dogapi.dog/api/v2/breeds/
+  _weatherUrl: https://api.weather.gov/gridpoints/TOP/32,81/forecast

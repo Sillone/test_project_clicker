@@ -1,0 +1,11 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/button-style.uss?fileID=7433441132597879392&amp;guid=7592f09f76ee76346bfd7c08dae0befe&amp;type=3#button-style"/>
+    <ui:VisualElement name="VisualElement" style="flex-grow: 1;">
+        <ui:VisualElement name="Content" style="flex-grow: 1; justify-content: space-between; align-self: stretch; align-items: stretch; flex-direction: column;"/>
+        <ui:VisualElement name="NavigationBar" style="flex-grow: 0; flex-direction: row; height: 50px; min-height: 50px; max-height: none;">
+            <ui:Button text="Button" name="Clicker" style="flex-grow: 1;"/>
+            <ui:Button text="Button" name="Weather" class="unity-button"/>
+            <ui:Button text="Button" name="Dogs" class="unity-button"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

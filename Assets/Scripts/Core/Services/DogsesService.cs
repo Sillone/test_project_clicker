@@ -1,19 +1,26 @@
 using System.Threading;
-using Core.Network.Queue;
+using Core.Data;
+using Core.Network.Responses;
+using Core.Shared;
 using Cysharp.Threading.Tasks;
 using Zenject;
 
-namespace DefaultNamespace.Core.Services{
-    public class DogsesService: IDogsService{
-        static string url = "https://dogapi.dog/api/v2/breeds?page%5Bnumber%5D=1&page%5Bsize%5D=10";
-        private readonly IRequestQueue _requestQueue;
+namespace Core.Services{
+    public class DogsService: IDogsService{
+        readonly IRequestQueue _requestQueue;
+        NetworkConfig _networkConfig;
 
-        public DogsesService(IRequestQueue requestQueue){
+        public DogsService(IRequestQueue requestQueue, [Inject(Id = ("NetworkConfig"))] NetworkConfig networkConfig){
             _requestQueue = requestQueue;
+            _networkConfig = networkConfig;
         }
         
         public async UniTask<BreedResponse> GetBreeds(CancellationToken token){
-            return await _requestQueue.Enqueue<BreedResponse>(url, token);
+            return await _requestQueue.Enqueue<BreedResponse>(_networkConfig.BreedUrl, token);
+        }
+
+        public async UniTask<BreedDescriptionResponse> GetBreedDescriptionById(string id, CancellationToken token){
+            return await _requestQueue.Enqueue<BreedDescriptionResponse>(_networkConfig.BreedDescriptionUrl + id, token);
         }
     }
 }

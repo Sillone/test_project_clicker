@@ -424,6 +424,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09bc1bbc7e056df4fae393446de912c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameInstaller
+  _config: {fileID: 11400000, guid: 13d71094c1c31fa4ea1a30faeacad351, type: 2}
+  _networkConfig: {fileID: 11400000, guid: d63041e5d9008b74282603432e6ac8ea, type: 2}
 --- !u!4 &832546342
 Transform:
   m_ObjectHideFlags: 0
@@ -540,11 +542,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac8acddb208e4894b13401b31383ed8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.Installers.UIInstaller
-  _mainView: {fileID: 709894526}
-  _clickerView: {fileID: 9197481963319205126, guid: 69354e1c7cd65be4d95a699db424e0c0, type: 3}
-  _weatherView: {fileID: 9197481963319205126, guid: 4104f8a0655bc234e91abc222cd39a3f, type: 3}
-  _dogsView: {fileID: 9197481963319205126, guid: 7de33ef5661e51049a7b23e15b32eb74, type: 3}
-  _dogsLine: {fileID: 9197481963319205126, guid: 8ed2b889ac52d1548a24cb4663a43d3b, type: 3}
+  _UIDocument: {fileID: 709894526}
+  _clickerUI: {fileID: 9197481963319205126, guid: 1737206b10244254ca5cc144bced3aaf, type: 3}
+  _weatherUI: {fileID: 9197481963319205126, guid: 4104f8a0655bc234e91abc222cd39a3f, type: 3}
+  _dogsUI: {fileID: 9197481963319205126, guid: 7de33ef5661e51049a7b23e15b32eb74, type: 3}
+  _dogsRowUI: {fileID: 9197481963319205126, guid: 8ed2b889ac52d1548a24cb4663a43d3b, type: 3}
+  _overlayUI: {fileID: 9197481963319205126, guid: eb54a9285df27d14a95ecc016543d68a, type: 3}
+  _loaderUI: {fileID: 9197481963319205126, guid: 7d3f3d177e1bff2499b0caea512e515b, type: 3}
 --- !u!1 &1492034112
 GameObject:
   m_ObjectHideFlags: 0
@@ -575,10 +579,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Zenject::Zenject.SceneContext
   _scriptableObjectInstallers: []
-  _monoInstallers: []
-  _installerPrefabs:
+  _monoInstallers:
   - {fileID: 832546341}
   - {fileID: 1247426284}
+  _installerPrefabs: []
   _autoRun: 1
   OnPreInstall:
     m_PersistentCalls:

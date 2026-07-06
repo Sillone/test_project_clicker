@@ -1,16 +1,35 @@
+using Core.Data;
+using Core.Model;
 using Core.Network;
 using Core.Network.Queue;
-using DefaultNamespace.Core.Services;
-using DefaultNamespace.UI;
-using DefaultNamespace.Weather;
+using Core.Services;
+using Core.Shared;
+using Core.Workers;
+using UnityEngine;
 using Zenject;
 
-public class GameInstaller : MonoInstaller{
-    public override void InstallBindings(){
-        Container.Bind<IHttpService>().To<HttpService>().AsSingle();
-        Container.Bind<IRequestQueue>().To<RequestQueue>().AsSingle();
-        Container.Bind<IWhetherService>().To<WeatherService>().AsSingle();
-        Container.Bind<IDogsService>().To<DogsesService>().AsSingle();
+namespace Installers{
+    public class GameInstaller : MonoInstaller{
 
+        [SerializeField] ClickerConfig _config;
+        [SerializeField] NetworkConfig _networkConfig;
+
+        public override void InstallBindings(){
+            Container.BindInstance(_config).WithId("Config").AsSingle();
+            Container.BindInstance(_networkConfig).WithId("NetworkConfig").AsSingle();
+
+            Container.BindInterfacesAndSelfTo<RequestQueue>().AsSingle();
+            Container.BindInterfacesAndSelfTo<HttpService>().AsSingle();
+            Container.BindInterfacesAndSelfTo<OverlayService>().AsSingle();
+            Container.BindInterfacesAndSelfTo<WeatherService>().AsSingle();
+            Container.BindInterfacesAndSelfTo<WeatherService>().AsSingle();
+            Container.BindInterfacesAndSelfTo<ClickerEconomyService>().AsSingle();
+
+            Container.BindInterfacesAndSelfTo<CurrencyModel>().AsSingle();
+            Container.BindInterfacesAndSelfTo<EnergyModel>().AsSingle();
+            
+            Container.BindInterfacesAndSelfTo<AutoCollectWorker>().AsSingle().NonLazy();
+            Container.BindInterfacesAndSelfTo<EnergyRegenWorkers>().AsSingle().NonLazy();
+        }
     }
 }

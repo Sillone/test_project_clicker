@@ -1,8 +1,0 @@
-<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <ui:VisualElement name="DogLine" focusable="true" style="flex-grow: 0; flex-direction: row; background-color: rgb(255, 251, 251); display: flex; padding-top: 6px; padding-right: 6px; padding-bottom: 6px; padding-left: 6px; margin-top: 4px; margin-right: 4px; margin-bottom: 4px; margin-left: 4px; flex-shrink: 0; height: 10%; width: auto; align-items: stretch; justify-content: space-between; left: 0; right: 0; flex-basis: auto; align-self: stretch;">
-        <ui:VisualElement style="flex-grow: 0; flex-direction: row; align-items: center; flex-shrink: 1;">
-            <ui:Label text="1&#10;" name="Count" style="flex-grow: 1; flex-shrink: 1; -unity-text-align: upper-center; -unity-text-generator: advanced; -unity-text-auto-size: best-fit 10px 100px; white-space: nowrap; text-overflow: clip;"/>
-            <ui:Label text="Sobaka" name="BreedName" focusable="false" style="flex-grow: 1; flex-shrink: 1; -unity-text-align: middle-center; -unity-text-generator: advanced; -unity-text-auto-size: best-fit 10px 100px;"/>
-        </ui:VisualElement>
-    </ui:VisualElement>
-</ui:UXML>

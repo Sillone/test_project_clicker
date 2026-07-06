@@ -1,20 +1,20 @@
 using System;
+using System.Collections.Concurrent;
 using System.Threading;
+using Core.Shared;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Zenject;
 
 namespace Core.Network.Queue{
-    public class RequestQueue : IRequestQueue {
-        private readonly System.Collections.Generic.Queue<IQueuedRequest> _queue = new();
+    public class RequestQueue : IRequestQueue{
+        readonly ConcurrentQueue<IRequest> _queue = new();
+        [Inject] IHttpService _httpService;
         bool _isProcessing;
-        object _locker; // Locker for race condition;
-        [Inject] 
-        IHttpService _httpService;
 
-        public async UniTask<T> Enqueue<T> (string url, CancellationToken token) where T : AResponse {
+        public async UniTask<T> Enqueue<T>(string url, CancellationToken token) where T : AResponse{
             var source = new UniTaskCompletionSource<AResponse>();
-            var queuedRequest = new QueuedRequest(url, source, token,r => JsonUtility.FromJson<T>(r));
+            var queuedRequest = new Request(url, source, token, r => JsonUtility.FromJson<T>(r));
 
             _queue.Enqueue(queuedRequest);
 
@@ -22,29 +22,22 @@ namespace Core.Network.Queue{
                 _isProcessing = true;
                 ProcessQueue().Forget();
             }
+
             var result = await source.Task;
             return result as T;
         }
 
         async UniTask ProcessQueue(){
-            while (true) {
-                if (_queue.Count == 0) {
-                    _isProcessing = false;
-
-                    if (_queue.Count == 0) {
-                        break;
-                    }
-
-                    _isProcessing = true;
-                }
-
-                var request = _queue.Dequeue();
+            while (_queue.Count > 0) {
+                _queue.TryDequeue(out var request);
                 await Execute(request);
             }
+
+            _isProcessing = false;
         }
-        
-        
-        private async UniTask Execute(IQueuedRequest request){
+
+
+        async UniTask Execute(IRequest request){
             if (request.Token.IsCancellationRequested) {
                 request.Source.TrySetCanceled(request.Token);
                 return;
@@ -61,7 +54,5 @@ namespace Core.Network.Queue{
                 request.Source.TrySetException(e);
             }
         }
-        
-        
     }
 }

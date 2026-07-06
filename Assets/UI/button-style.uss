@@ -3,4 +3,6 @@
 
 .unity-button {
     flex-grow: 1;
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
 }

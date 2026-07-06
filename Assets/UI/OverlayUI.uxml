@@ -1,0 +1,11 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="Overlay" picking-mode="Ignore" style="flex-grow: 1; position: absolute; align-items: center; justify-content: center; top: 0; left: 0; right: 0; bottom: 0;">
+        <ui:VisualElement name="PopUp" style="background-color: rgb(183, 250, 230); justify-content: space-around; margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px; padding-top: 5px; padding-right: 5px; padding-bottom: 5px; padding-left: 5px; border-top-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; border-bottom-left-radius: 5px; border-left-color: rgb(18, 141, 104); border-right-color: rgb(18, 141, 104); border-top-color: rgb(18, 141, 104); border-bottom-color: rgb(18, 141, 104); border-top-width: 3px; border-right-width: 3px; border-bottom-width: 3px; border-left-width: 3px; align-items: center; align-self: center; position: relative; top: auto; width: 60%; visibility: visible; display: flex;">
+            <ui:Label text="Label" name="Title" style="-unity-text-align: upper-center; top: 0; font-size: 24px; height: 40px; -unity-text-auto-size: best-fit 20px 24px; -unity-text-generator: advanced;"/>
+            <ui:ScrollView style="align-self: stretch; margin-top: 10px; margin-bottom: 20px;">
+                <ui:Label text="Message" name="description" enable-rich-text="false" style="flex-grow: 1; -unity-text-generator: standard; -unity-text-auto-size: none; white-space: normal; -unity-text-align: upper-left; font-size: 18px;"/>
+            </ui:ScrollView>
+            <ui:Button text="OK" name="OKButton" style="bottom: 0; border-top-left-radius: 15px; border-top-right-radius: 15px; border-bottom-right-radius: 15px; border-bottom-left-radius: 15px; width: 150px;"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
