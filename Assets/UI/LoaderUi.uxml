@@ -1,0 +1,3 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Image name="loader-icon" source="project://database/Assets/Resources/Images/loading-16-svgrepo-com.svg?fileID=7388822144124034973&amp;guid=b788ed8ec080c974c90a66726279af60&amp;type=3#loading-16-svgrepo-com" scale-mode="ScaleToFit" enabled="true" style="height: auto; opacity: 1; aspect-ratio: 1; right: 20%; display: flex; position: absolute; top: 20%; width: auto; max-width: 75%; max-height: 75%; bottom: 20%; left: 20%;"/>
+</ui:UXML>

@@ -1,0 +1,10 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/BreedRow.uss?fileID=7433441132597879392&amp;guid=ee742a1dc451f574aa4d8d48353bde0e&amp;type=3#BreedRow"/>
+    <ui:VisualElement name="DogLine" focusable="true" class="breed-row">
+        <ui:VisualElement name="VisualElement" style="flex-grow: 0; flex-direction: row; align-items: center; flex-shrink: 1;">
+            <ui:Label text="1&#10;" name="Count" style="flex-grow: 1; flex-shrink: 1; -unity-text-align: upper-center; -unity-text-generator: advanced; -unity-text-auto-size: best-fit 10px 100px; white-space: nowrap; text-overflow: clip;"/>
+            <ui:Label text="Sobaka" name="BreedName" focusable="false" style="flex-grow: 1; flex-shrink: 1; -unity-text-align: middle-center; -unity-text-generator: advanced; -unity-text-auto-size: best-fit 10px 100px;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="BreedRowLoaderHolder" style="flex-grow: 1; align-self: stretch; align-items: stretch; justify-content: flex-end; flex-direction: row-reverse; aspect-ratio: auto; max-width: 62px; right: 0; align-content: flex-end;"/>
+    </ui:VisualElement>
+</ui:UXML>
