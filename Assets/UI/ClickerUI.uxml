@@ -5,8 +5,11 @@
                 <ui:Label text="Label" name="Currency"/>
                 <ui:Label text="Label" name="Energy"/>
             </ui:VisualElement>
-            <ui:VisualElement style="flex-grow: 1; align-items: center; padding-left: 40px; padding-top: 40px; padding-right: 40px; padding-bottom: 40px;">
-                <ui:Button text="Button" name="ClickerBtn" style="margin-top: 0; margin-left: 0; margin-right: 0; margin-bottom: 0; flex-grow: 1; border-top-left-radius: 360px; border-top-right-radius: 360px; border-bottom-right-radius: 360px; border-bottom-left-radius: 360px; aspect-ratio: 1; height: auto; min-height: 60px; min-width: 60px;"/>
+            <ui:VisualElement name="vfx-image-placeholder" style="flex-grow: 1; position: absolute; top: 0; bottom: 0; right: 0; left: 0;">
+                <ui:Image scale-mode="ScaleToFit" name="vfx-image" source="project://database/Assets/Plugins/Zenject/OptionalExtras/SampleGame1%20(Beginner)/Media/Imported/Textures/Glow.png?fileID=2800000&amp;guid=9fd0803556af44591a2d3be1bd49a003&amp;type=3#Glow" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0;"/>
+            </ui:VisualElement>
+            <ui:VisualElement style="flex-grow: 1; align-items: center; padding-left: 40px; padding-top: 40px; padding-right: 40px; padding-bottom: 40px; flex-direction: column; justify-content: center; align-self: stretch;">
+                <ui:Button text="TAP" name="ClickerBtn" style="margin-top: 0; margin-left: 0; margin-right: 0; margin-bottom: 0; flex-grow: 1; border-top-left-radius: 360px; border-top-right-radius: 360px; border-bottom-right-radius: 360px; border-bottom-left-radius: 360px; aspect-ratio: 1; height: auto; min-height: 60px; min-width: 60px; max-width: 60px; max-height: 60px;"/>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

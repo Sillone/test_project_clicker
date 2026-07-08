@@ -2,6 +2,7 @@ using UI.Clicker;
 using UI.Dogs;
 using UI.Overlay;
 using UI.Weather;
+using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UIElements;
 using Zenject;
@@ -20,6 +21,7 @@ namespace UI.Main{
         Button _dogsBtn;
         
         public UnityAction<TabType> OnTabSelected;
+        public UnityAction<Vector2> OnAspectChanged;
 
         MainView(UIDocument uiDocument){
             UIDocument = uiDocument;
@@ -40,6 +42,12 @@ namespace UI.Main{
             _root.Q<VisualElement>("Content").Add(_clickerView.Root);
             _root.Q<VisualElement>("Content").Add(_weatherView.Root);
             _root.Q<VisualElement>("Content").Add(_dogsView.Root);
+            
+            _root.RegisterCallback<GeometryChangedEvent>(e => OnAspectChanged?.Invoke(e.newRect.size));
+        }
+
+        public Vector2 GetResolution(){
+            return _root.contentRect.size;
         }
     }
 }

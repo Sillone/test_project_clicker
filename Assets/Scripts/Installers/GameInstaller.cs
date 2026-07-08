@@ -13,10 +13,12 @@ namespace Installers{
 
         [SerializeField] ClickerConfig _config;
         [SerializeField] NetworkConfig _networkConfig;
+        [SerializeField] ClickerAnimationConfig _clickerAnimationConfig;
 
         public override void InstallBindings(){
             Container.BindInstance(_config).WithId("Config").AsSingle();
             Container.BindInstance(_networkConfig).WithId("NetworkConfig").AsSingle();
+            Container.BindInstance(_clickerAnimationConfig).WithId("ClickerAnimationConfig").AsSingle();
 
             Container.BindInterfacesAndSelfTo<RequestQueue>().AsSingle();
             Container.BindInterfacesAndSelfTo<HttpService>().AsSingle();

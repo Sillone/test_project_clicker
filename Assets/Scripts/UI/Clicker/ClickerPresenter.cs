@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using Core.Model;
 using Core.Services;
 using Core.Shared;
 using UniRx;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace UI.Clicker{
@@ -9,7 +11,8 @@ namespace UI.Clicker{
         ClickerView _clickerView;
         ClickerEconomyService _clickerEconomyService;
 
-        public ClickerPresenter(ClickerView clickerView, CurrencyModel currencyModel, ClickerEconomyService clickerEconomyService, EnergyModel energyModel){
+        public ClickerPresenter(ClickerView clickerView, CurrencyModel currencyModel,
+            ClickerEconomyService clickerEconomyService, EnergyModel energyModel){
             _clickerView = clickerView;
             _clickerEconomyService = clickerEconomyService;
 
@@ -21,12 +24,23 @@ namespace UI.Clicker{
         void OnEnergyChanged(int newValue){
             _clickerView.UpdateEnergy(newValue);
         }
+
         void OnCurrencyChanged(int newValue){
             _clickerView.UpdateCurrency(newValue);
         }
 
         void OnClickButton(){
-            _clickerEconomyService.Collect();
+            if (_clickerEconomyService.Collect()) {
+                _clickerView.PlayCollectBounce();
+            }
+        }
+
+        public void SetVFXTexture(Texture texture){
+            _clickerView.SetVFXTexture(texture);
+        }
+
+        public KeyValuePair<Vector2,Rect> GetTapButton(){
+            return _clickerView.GetTapButton();
         }
 
         public void Show(){
