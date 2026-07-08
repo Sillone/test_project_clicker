@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using Core.Shared;
+using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UIElements;
 using Utils;
@@ -11,15 +13,27 @@ namespace UI.Clicker{
 
         Label _currency;
         Label _energy;
-        Button _button;
+        Button _tapButton;
+        Image _vfxImage;
 
         public ClickerView([Inject(Id = "ClickerUI")] VisualTreeAsset root){
             Root = root.InstantiateFullSize();
             _currency = Root.Q<Label>("Currency");
             _energy = Root.Q<Label>("Energy");
-            _button = Root.Q<Button>("ClickerBtn");
+            _tapButton = Root.Q<Button>("ClickerBtn");
+            _vfxImage = Root.Q<Image>("vfx-image");
 
-            _button.clicked += () => OnClick?.Invoke();
+            _tapButton.clicked += () => OnClick?.Invoke();
+        }
+
+        public void SetVFXTexture(Texture texture){
+            _vfxImage.image = texture;
+        }
+        public  KeyValuePair<Vector2,Rect> GetTapButton(){
+            Rect vfxRect = _vfxImage.worldBound;
+            Vector2 point = _tapButton.worldBound.center;
+           
+            return new KeyValuePair<Vector2,Rect>(point,vfxRect);
         }
 
         public void UpdateCurrency(int newValue){
@@ -31,11 +45,11 @@ namespace UI.Clicker{
         }
 
         public void Show(){
-            Root.style.display =  DisplayStyle.Flex;
+            Root.style.display = DisplayStyle.Flex;
         }
 
         public void Hide(){
-            Root.style.display =  DisplayStyle.None;
+            Root.style.display = DisplayStyle.None;
         }
     }
 }
