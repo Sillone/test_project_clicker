@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b43b312c7e6c4b1485a5d05cb24793a1, type: 3}
   m_Name: ClickerConfig
   m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.Clicker.Data.ClickerConfig
-  _tapReward: 12
+  _tapReward: 1
   _tapEnergyCost: 1
-  _autoCollectInterval: 0.14
+  _autoCollectInterval: 3
   _energyRegenInterval: 10
   _energyRegenAmount: 10
   _maxEnergy: 20
