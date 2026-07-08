@@ -17,7 +17,7 @@ namespace Core.VFX{
         }
 
         private async UniTaskVoid WaitForFinishAsync(){
-            await UniTask.WaitUntil(() => !_particleSystem.IsAlive(true));
+            await UniTask.WaitUntil(() => _particleSystem && !_particleSystem.IsAlive(true));
             _pool?.Despawn(this);
         }
 
@@ -29,10 +29,6 @@ namespace Core.VFX{
         void IPoolable<IMemoryPool>.OnDespawned(){
             gameObject.SetActive(false);
             _pool = null;
-        }
-
-        public void OnSpawned(){
-            throw new System.NotImplementedException();
         }
 
         public sealed class Factory : PlaceholderFactory<ParticleBurstView>{
