@@ -12,3 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb032fd5c7ca4ade8a80299db4c9fc5d, type: 3}
   m_Name: ClickerAnimationConfig
   m_EditorClassIdentifier: Assembly-CSharp::Core.Data.ClickerAnimationConfig
+  _pressScale: 0.7
+  _pressDuration: 0.05
+  BouncePunchScale1: 1.13
+  BounceDuration1: 0.2

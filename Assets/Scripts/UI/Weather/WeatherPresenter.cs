@@ -3,27 +3,48 @@ using System.Threading;
 using Core.Shared;
 using Cysharp.Threading.Tasks;
 using UI.Loader;
-using UnityEngine.UIElements;
-using Zenject;
 
 namespace UI.Weather{
     public class WeatherPresenter : ITabPresenter{
-        WeatherView _view;
         CancellationTokenSource _cts;
+
+        readonly IWeatherView _view;
         readonly IWhetherService _service;
-        [Inject] readonly ILoaderProvider _loaderProvider;
+        readonly ILoaderProvider _loaderProvider;
 
-        public WeatherPresenter(IWhetherService service, WeatherView _weatherView){
+        public WeatherPresenter(IWhetherService service, WeatherView weatherView, ILoaderProvider loaderProvider){
             _service = service;
-            _view = _weatherView;
+            _view = weatherView;
+            _loaderProvider = loaderProvider;
 
-            _view.SetDisplayed(false);
+            _view.Hide();
         }
 
-        private async UniTask Refresh(CancellationToken token){
+        public void Show(){
+            if (_view.IsShown) {
+                return;
+            }
+
+            _view.Show();
+
+            _cts = new CancellationTokenSource();
+            Refresh(_cts.Token).Forget();
+        }
+
+        public void Hide(){
+            if (!_view.IsShown) {
+                return;
+            }
+
+            StopCurrentLoop();
+            _view.Hide();
+
+        }
+
+        async UniTask Refresh(CancellationToken token){
             while (!token.IsCancellationRequested) {
                 var loader = _loaderProvider.Get(LoaderId.Tab);
-                loader.AttachTo(_view.Root.Q<VisualElement>("WeatherView"));
+                loader.AttachTo(_view.GetLoaderHolder());
 
                 try {
                     var weatherResponse = await _service.GetWeather(token);
@@ -31,7 +52,7 @@ namespace UI.Weather{
                         await _service.LoadTexture(weatherResponse.properties.periods[0].icon, token);
 
                     _view.SetWeather(weatherResponse.properties.periods[0], textureResponse.Image);
-                    _view.SetDisplayed(true);
+                    _view.Show();
                     loader.Detach();
 
                     await UniTask.Delay(TimeSpan.FromSeconds(5), cancellationToken: token);
@@ -47,24 +68,7 @@ namespace UI.Weather{
             }
         }
 
-        public void Show(){
-            _view.Root.style.display = DisplayStyle.Flex;
-            _view.Root.style.display = DisplayStyle.Flex;
-
-            _cts = new CancellationTokenSource();
-            Refresh(_cts.Token).Forget();
-        }
-
-        public void Hide(){
-            if (_view.Root.style.display == DisplayStyle.None) {
-                return;
-            }
-
-            _cts.Cancel();
-            _view.Root.style.display = DisplayStyle.None;
-        }
-
-        private void StopCurrentLoop(){
+        void StopCurrentLoop(){
             if (_cts == null) return;
 
             _cts.Cancel();

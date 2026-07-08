@@ -4,7 +4,6 @@ using System.Threading;
 using Core.Shared;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.Networking;
 using Zenject;
 
 namespace Core.Network.Queue{

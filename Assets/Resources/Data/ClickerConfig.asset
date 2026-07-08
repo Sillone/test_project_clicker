@@ -17,4 +17,4 @@ MonoBehaviour:
   _autoCollectInterval: 3
   _energyRegenInterval: 10
   _energyRegenAmount: 10
-  _maxEnergy: 20
+  _maxEnergy: 1000
