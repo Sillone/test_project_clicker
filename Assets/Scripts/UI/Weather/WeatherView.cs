@@ -7,38 +7,44 @@ using Zenject;
 
 namespace UI.Weather{
     public class WeatherView : IWeatherView{
-        public VisualElement Root { get; }
-        WeatherPresenter _weatherPresenter;
+        public bool IsShown => _root.style.display == DisplayStyle.Flex;
 
+        VisualElement _root;
+        VisualElement _loaderHolder;
         Label _temperature;
         Label _units;
         Image _image;
 
         WeatherView([Inject(Id = "WeatherUI")] VisualTreeAsset weatherView){
-            Root = weatherView.InstantiateFullSize();
-            Root.style.display = DisplayStyle.None;
-            _temperature = Root.Q<Label>("Temperature");
-            _units = Root.Q<Label>("Units");
-            _image = Root.Q<Image>("Image");
-        }
+            _root = weatherView.InstantiateFullSize();
+            _root.style.display = DisplayStyle.None;
 
-        public void SetDisplayed(bool value){
-            Root.Q<VisualElement>("WeatherContent").style.display = value ? DisplayStyle.Flex : DisplayStyle.None;
+            _loaderHolder = _root.Q<VisualElement>("WeatherView");
+            _temperature = _root.Q<Label>("Temperature");
+            _units = _root.Q<Label>("Units");
+            _image = _root.Q<Image>("Image");
         }
 
         public async void SetWeather(WeatherPeriod period, Texture image){
             _temperature.text = period.temperature.ToString();
             _units.text = period.temperatureUnit;
             _image.image = image;
-
         }
-        
+
+        public VisualElement GetLoaderHolder(){
+            return _loaderHolder;
+        }
+
+        public VisualElement GetRoot(){
+            return _root;
+        }
+
         public void Show(){
-            Root.style.display =  DisplayStyle.Flex;
+            _root.style.display = DisplayStyle.Flex;
         }
 
         public void Hide(){
-            Root.style.display =  DisplayStyle.None;
+            _root.style.display = DisplayStyle.None;
         }
     }
 }

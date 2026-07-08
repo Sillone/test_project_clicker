@@ -9,7 +9,7 @@ namespace UI.Overlay{
         }
 
         public void ShowPopUp(PopUpContent content){
-            _view.Show(content.Title,content.Message);
+            _view.ShowPopUp(content.Title,content.Message);
         }
 
         public void HidePopUp(){

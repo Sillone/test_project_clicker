@@ -5,6 +5,6 @@ using UnityEngine.UIElements;
 namespace Core.Shared{
     public interface IWeatherView : ITabView{
         void SetWeather(WeatherPeriod period, Texture image);
-
+        VisualElement GetLoaderHolder();
     }
 }

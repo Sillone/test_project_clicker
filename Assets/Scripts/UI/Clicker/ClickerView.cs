@@ -10,9 +10,10 @@ using Zenject;
 
 namespace UI.Clicker{
     public class ClickerView : IClickerView{
-        public VisualElement Root { get; }
+        public bool IsShown => _root.style.display == DisplayStyle.Flex;
         public UnityAction OnClick { get; set; }
 
+        VisualElement _root;
         Label _currency;
         Label _energy;
         Button _tapButton;
@@ -25,29 +26,13 @@ namespace UI.Clicker{
         public ClickerView([Inject(Id = "ClickerUI")] VisualTreeAsset root,
             [Inject(Id = "ClickerAnimationConfig")] ClickerAnimationConfig animationConfig){
             _animationConfig = animationConfig;
-            Root = root.InstantiateFullSize();
-            _currency = Root.Q<Label>("Currency");
-            _energy = Root.Q<Label>("Energy");
-            _tapButton = Root.Q<Button>("ClickerBtn");
-            _vfxImage = Root.Q<Image>("vfx-image");
+            _root = root.InstantiateFullSize();
+            _currency = _root.Q<Label>("Currency");
+            _energy = _root.Q<Label>("Energy");
+            _tapButton = _root.Q<Button>("ClickerBtn");
+            _vfxImage = _root.Q<Image>("vfx-image");
 
             _tapButton.clicked += TapButtonOnClicked;
-        }
-
-        void TapButtonOnClicked(){
-            PlayPressFeedback();
-            OnClick?.Invoke();
-        }
-
-        void PlayPressFeedback(){
-            _pressTween?.Kill();
-
-            _pressTween = DOTween.Sequence()
-                .Append(DOTween.To(() => 1f, v => SetScale(v), _animationConfig.PressScale,
-                    _animationConfig.PressDuration))
-                .Append(DOTween.To(() => _animationConfig.PressScale, v => SetScale(v), 1f,
-                    _animationConfig.PressDuration));
-
         }
 
         public void PlayCollectBounce(){
@@ -60,10 +45,6 @@ namespace UI.Clicker{
                         _animationConfig.BounceDuration * 0.5f).SetEase(Ease.OutQuad))
                 .Append(DOTween.To(() => _animationConfig.BouncePunchScale, v => SetScale(v), 1f,
                     _animationConfig.BounceDuration * 0.5f).SetEase(Ease.InQuad));
-        }
-
-        private void SetScale(float value){
-            _tapButton.style.scale = new StyleScale(new Scale(new Vector2(value, value)));
         }
 
         public void SetVFXTexture(Texture texture){
@@ -85,12 +66,36 @@ namespace UI.Clicker{
             _energy.text = $"Energy {newValue}";
         }
 
+        public VisualElement GetRoot(){
+            return _root;
+        }
+
         public void Show(){
-            Root.style.display = DisplayStyle.Flex;
+            _root.style.display = DisplayStyle.Flex;
         }
 
         public void Hide(){
-            Root.style.display = DisplayStyle.None;
+            _root.style.display = DisplayStyle.None;
+        }
+        
+        void TapButtonOnClicked(){
+            PlayPressFeedback();
+            OnClick?.Invoke();
+        }
+
+        void PlayPressFeedback(){
+            _pressTween?.Kill();
+
+            _pressTween = DOTween.Sequence()
+                .Append(DOTween.To(() => 1f, v => SetScale(v), _animationConfig.PressScale,
+                    _animationConfig.PressDuration))
+                .Append(DOTween.To(() => _animationConfig.PressScale, v => SetScale(v), 1f,
+                    _animationConfig.PressDuration));
+
+        }
+
+        void SetScale(float value){
+            _tapButton.style.scale = new StyleScale(new Scale(new Vector2(value, value)));
         }
     }
 }

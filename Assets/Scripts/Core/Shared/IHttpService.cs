@@ -1,7 +1,6 @@
 using System.Threading;
 using Core.Network.Responses;
 using Cysharp.Threading.Tasks;
-using UnityEngine;
 
 namespace Core.Shared{
     public interface IHttpService{

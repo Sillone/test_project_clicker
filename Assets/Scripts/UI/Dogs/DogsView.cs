@@ -8,22 +8,23 @@ using Zenject;
 
 namespace UI.Dogs{
     public class DogsView : IDogsView{
-        public VisualElement Root { get; }
+        public bool IsShown => _root.style.display == DisplayStyle.Flex;
         public UnityAction<string> OnDogSelected { get; set; }
-        public UnityAction OnFreeSpaceLoaderClicked { get; set; }
-       
-        Dictionary<string, VisualElement> _breedDictionary;
+
         VisualTreeAsset _dogRow;
+        VisualElement _root;
         VisualElement _listView;
         VisualElement _loaderHolder;
+        
+        Dictionary<string, VisualElement> _breedDictionary;
 
         DogsView([Inject(Id = "DogsUI")] VisualTreeAsset dogView, [Inject(Id = "DogsRowUI")] VisualTreeAsset dogRow){
-            Root = dogView.InstantiateFullSize();
+            _root = dogView.InstantiateFullSize();
             _dogRow = dogRow;
-            _listView = Root.Q<ScrollView>("DogsList");
-            _loaderHolder = Root.Q<VisualElement>("DogLoaderHolder");
+            _listView = _root.Q<ScrollView>("DogsList");
+            _loaderHolder = _root.Q<VisualElement>("DogLoaderHolder");
             _breedDictionary = new Dictionary<string, VisualElement>();
-            Root.style.display = DisplayStyle.None;
+            _root.style.display = DisplayStyle.None;
         }
 
         public void AddDogToList(BreedResponse breeds){
@@ -35,7 +36,6 @@ namespace UI.Dogs{
                 newDogRow.Q<Label>("BreedName").text = breed.attributes.name;
                 newDogRow.Q<Label>("Count").text = count.ToString();
                 newDogRow.RegisterCallback<ClickEvent>((c) => OnDogSelected?.Invoke(breed.id));
-                _loaderHolder.RegisterCallback<ClickEvent>((c) => OnFreeSpaceLoaderClicked?.Invoke());
                 _listView.contentContainer.Add(newDogRow);
                 _breedDictionary.Add(breed.id, newDogRow);
             }
@@ -45,23 +45,22 @@ namespace UI.Dogs{
             return _breedDictionary[id].Q<VisualElement>("BreedRowLoaderHolder");
         }
 
-        public void SetPickingModTabLoaderHolder(bool isSelectable){
-            if (isSelectable) {
-                _loaderHolder.pickingMode = PickingMode.Position;
-                return;
-            }
+        public VisualElement GetTabLoaderHolder(){
+            return _loaderHolder;
+        }
 
-            _loaderHolder.pickingMode = PickingMode.Ignore;
+        public VisualElement GetRoot(){
+            return _root;
         }
 
         public void Show(){
-            Root.style.display =  DisplayStyle.Flex;
+            _root.style.display = DisplayStyle.Flex;
         }
 
         public void Hide(){
             _breedDictionary.Clear();
             _listView.Clear();
-            Root.style.display =  DisplayStyle.None;
+            _root.style.display = DisplayStyle.None;
         }
     }
 }

@@ -1,14 +1,13 @@
+using System;
 using System.Threading;
 using Core.Network.Responses;
-using Core.Services;
 using Core.Shared;
 using Cysharp.Threading.Tasks;
 using UI.Loader;
 using UI.Overlay;
-using UnityEngine.UIElements;
 
 namespace UI.Dogs{
-    public class DogPresenter : ITabPresenter{
+    public class DogPresenter : ITabPresenter, IDisposable{
         IDogsView _view;
         CancellationTokenSource _cts;
 
@@ -16,7 +15,7 @@ namespace UI.Dogs{
         readonly IPopUpService _popUpService;
         readonly ILoaderProvider _loaderProvider;
 
-        public DogPresenter(IDogsService dogsService, DogsView dogView, IPopUpService popUpService,
+        public DogPresenter(IDogsService dogsService, IDogsView dogView, IPopUpService popUpService,
             ILoaderProvider loaderProvider){
             _dogsService = dogsService;
             _popUpService = popUpService;
@@ -25,9 +24,13 @@ namespace UI.Dogs{
             _view.OnDogSelected += OnDogSelected;
         }
 
+        public void Dispose(){
+            _view.OnDogSelected -= OnDogSelected;
+        }
+
         async UniTask GetBreeds(){
             var loader = _loaderProvider.Get(LoaderId.Tab);
-            loader.AttachTo(_view.Root.Q<VisualElement>("DogLoaderHolder"));
+            loader.AttachTo(_view.GetTabLoaderHolder());
             var breeds = await _dogsService.GetBreeds(_cts.Token);
             loader.Detach();
             _view.AddDogToList(breeds);
@@ -51,14 +54,6 @@ namespace UI.Dogs{
 
             loaderView.Detach();
             _popUpService.ShowPopUp(new PopUpContent(atrb.name, atrb.description));
-            _view.OnFreeSpaceLoaderClicked += OnFreeSpaceLoaderClicked;
-            _view.SetPickingModTabLoaderHolder(true);
-        }
-
-        void OnFreeSpaceLoaderClicked(){
-            _popUpService.HidePopUp();
-            _view.SetPickingModTabLoaderHolder(false);
-            _view.OnFreeSpaceLoaderClicked -= OnFreeSpaceLoaderClicked;
         }
 
         async UniTask<BreedDescriptionResponse> GetBreedDescriptionByID(string id){
@@ -68,7 +63,7 @@ namespace UI.Dogs{
         }
 
         public void Show(){
-            if (_view.Root.style.display == DisplayStyle.Flex) {
+            if (_view.IsShown) {
                 return;
             }
 
@@ -78,7 +73,7 @@ namespace UI.Dogs{
         }
 
         public void Hide(){
-            if (_view.Root.style.display == DisplayStyle.None) {
+            if (_view.IsShown) {
                 return;
             }
 

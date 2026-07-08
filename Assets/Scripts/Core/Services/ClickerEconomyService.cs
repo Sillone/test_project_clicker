@@ -12,19 +12,18 @@ namespace Core.Services{
         EnergyModel _energyModel;
         CurrencyModel _currencyModel;
 
-        public ClickerEconomyService(EnergyModel energyModel, CurrencyModel currencyModel, [Inject(Id = "Config")]ClickerConfig config){
+        public ClickerEconomyService(EnergyModel energyModel, CurrencyModel currencyModel,
+            [Inject(Id = "Config")] ClickerConfig config){
             _energyModel = energyModel;
             _currencyModel = currencyModel;
             _config = config;
         }
 
-       
-
         public bool Collect(){
             if (!_energyModel.TrySpend(_config.TapEnergyCost)) {
                 return false;
             }
-            
+
             _currencyModel.Add(_config.TapReward);
             OnCollect?.Invoke();
             return true;
