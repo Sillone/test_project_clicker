@@ -30,7 +30,9 @@ namespace UI.Clicker{
         }
 
         void OnClickButton(){
-            _clickerEconomyService.Collect();
+            if (_clickerEconomyService.Collect()) {
+                _clickerView.PlayCollectBounce();
+            }
         }
 
         public void SetVFXTexture(Texture texture){

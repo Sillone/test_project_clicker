@@ -554,6 +554,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameInstaller
   _config: {fileID: 11400000, guid: 13d71094c1c31fa4ea1a30faeacad351, type: 2}
   _networkConfig: {fileID: 11400000, guid: d63041e5d9008b74282603432e6ac8ea, type: 2}
+  _clickerAnimationConfig: {fileID: 11400000, guid: 0f5f41dbf7c9aeb42a8f5637725ce5fc, type: 2}
 --- !u!4 &832546342
 Transform:
   m_ObjectHideFlags: 0

@@ -2481,7 +2481,7 @@ ParticleSystem:
       m_Bits: 4294967295
     influenceList: []
   ClampVelocityModule:
-    enabled: 0
+    enabled: 1
     x:
       serializedVersion: 2
       minMaxState: 0
@@ -2643,7 +2643,7 @@ ParticleSystem:
         m_RotationOrder: 4
     magnitude:
       serializedVersion: 2
-      minMaxState: 0
+      minMaxState: 1
       scalar: 10
       minScalar: 1
       maxCurve:
@@ -2659,13 +2659,22 @@ ParticleSystem:
           inWeight: 0.33333334
           outWeight: 0.33333334
         - serializedVersion: 3
-          time: 1
-          value: 1
-          inSlope: 0
-          outSlope: 0
-          tangentMode: 0
+          time: 0.86204714
+          value: 0.9655173
+          inSlope: -0.040000964
+          outSlope: -5.695501
+          tangentMode: 5
           weightedMode: 0
           inWeight: 0.33333334
+          outWeight: 0.110399105
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: -0.8262115
+          outSlope: -0.8262115
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.20658968
           outWeight: 0.33333334
         m_PreInfinity: 2
         m_PostInfinity: 2
@@ -2698,7 +2707,7 @@ ParticleSystem:
     inWorldSpace: 0
     multiplyDragByParticleSize: 0
     multiplyDragByParticleVelocity: 1
-    dampen: 0
+    dampen: 1
     drag:
       serializedVersion: 2
       minMaxState: 0
